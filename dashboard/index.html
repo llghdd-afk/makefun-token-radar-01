@@ -1,14 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next — and what to do about it.</p>
+    </div>
+    <dl class="meta" id="metaLine">
+      <div><dt>Snapshot</dt><dd id="metaAsOf">—</dd></div>
+      <div><dt>Protocols</dt><dd id="metaTotal">—</dd></div>
+      <div><dt>Watchlist</dt><dd id="metaWatch">—</dd></div>
+      <div><dt>Board rows</dt><dd id="metaRows">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="model-note" aria-label="How the ranking works">
+    <h2>How the value is worked out</h2>
+    <p>
+      Implied value = TVL × comp multiple × growth × maturity. The comp multiple is the
+      median market-cap / TVL of live-token protocols in the same category (overall median
+      0.205 where a category has fewer than six live comparables), capped at 0.04–0.75.
+      Growth is the seven-day TVL change, clamped to −40%…+60% and weighted 0.40.
+      Maturity rises from 0.75 to 1.00 over three years with no token recorded. A protocol
+      is listed as recording no token when the snapshot carries neither a CoinGecko id nor
+      a ticker for it — that is what the record says, never proof it has none.
+    </p>
+    <p class="caveat">
+      Wrapped, staked and bridged products of tokens that already trade are left off the
+      board: they are not launches. The board covers the whole 40-protocol watchlist and
+      158 further pre-token protocols below its $50M floor.
+    </p>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <label class="control">
+      <span>Search</span>
+      <input id="searchBox" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+    </label>
+    <label class="control">
+      <span>Category</span>
+      <select id="categoryBox">
+        <option value="">All categories</option>
+      </select>
+    </label>
+    <label class="control">
+      <span>Sort by</span>
+      <select id="sortBox">
+        <option value="value">Implied value (high to low)</option>
+        <option value="tvl">TVL (high to low)</option>
+        <option value="growth">7-day growth (high to low)</option>
+        <option value="age">Age, no token (longest first)</option>
+        <option value="name">Name (A to Z)</option>
+      </select>
+    </label>
+    <div class="view-switch" role="group" aria-label="Which list to show">
+      <button id="viewBoard" class="view-btn active" type="button">Board</button>
+      <button id="viewLive" class="view-btn" type="button">Live comparables</button>
+    </div>
+  </section>
+
+  <p class="count-line" id="countLine">Loading the board…</p>
+
+  <section class="table-wrap">
+    <table id="boardTable">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Protocol</th>
+          <th scope="col">Category</th>
+          <th scope="col">Chains</th>
+          <th scope="col" class="num">TVL</th>
+          <th scope="col" class="num">7d</th>
+          <th scope="col" class="num">Implied value</th>
+          <th scope="col">Farm plan</th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+    <table id="liveTable" hidden>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Protocol</th>
+          <th scope="col">Category</th>
+          <th scope="col" class="num">TVL</th>
+          <th scope="col" class="num">Market cap</th>
+          <th scope="col" class="num">Mcap / TVL</th>
+        </tr>
+      </thead>
+      <tbody id="liveBody"></tbody>
+    </table>
+  </section>
+
+  <aside id="drawer" class="drawer" hidden aria-label="Protocol detail">
+    <button id="drawerClose" class="drawer-close" type="button" aria-label="Close detail">×</button>
+    <h2 id="drawerName">—</h2>
+    <p id="drawerSub" class="drawer-sub">—</p>
+    <dl class="drawer-facts" id="drawerFacts"></dl>
+    <h3>How to farm it</h3>
+    <ol id="drawerSteps" class="drawer-steps"></ol>
+    <p class="drawer-note">Steps are generated from this protocol's own category, chain, TVL and age. Check the protocol's own points or rewards page monthly for a snapshot or launch announcement.</p>
+  </aside>
+</main>
+
+<footer>
+  <p>Token Radar, token-radar-01. Data: sealed DefiLlama snapshot. Implied values are this entry's own claim, never make.fun's. No network is used by this page.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
